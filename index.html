@@ -1,1 +1,74 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReelScribe - Video to Text</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6ff;color:#20213a}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;background:white}
+.logo{font-size:25px;font-weight:bold;color:#6546d8}
+.hero{text-align:center;padding:65px 18px 35px}
+h1{font-size:clamp(32px,7vw,52px);margin:10px 0;color:#20213a}
+.hero p{color:#666;line-height:1.6}
+.panel{max-width:650px;margin:20px auto;background:white;padding:25px;border-radius:18px;box-shadow:0 8px 35px #20213a12}
+label{display:block;font-weight:bold;margin:18px 0 8px}
+input,select,textarea{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:16px;background:white}
+button{border:0;border-radius:10px;padding:14px 20px;background:#6546d8;color:white;font-size:16px;font-weight:bold;cursor:pointer}
+button:active{opacity:.8}
+.full{width:100%;margin-top:18px}
+.upload{border:2px dashed #b9adee;padding:22px;text-align:center;border-radius:12px;color:#6546d8}
+textarea{min-height:130px;resize:vertical}
+.note{font-size:13px;color:#777;line-height:1.5}
+footer{text-align:center;padding:30px;color:#777;font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="logo">✦ ReelScribe</div><span>Video to Text</span></header>
+<section class="hero">
+<div>✨ Your words, in writing</div>
+<h1>Turn Speech Into Text</h1>
+<p>Convert spoken words from supported audio and videos into text easily.</p>
+</section>
+<main class="panel">
+<h2>Start transcribing</h2>
+<label for="videoUrl">Paste a public video link</label>
+<input id="videoUrl" type="url" placeholder="Paste your video link here">
+<label for="file">Or choose an audio/video file</label>
+<div class="upload">
+<p>📁 Select a file from your device</p>
+<input id="file" type="file" accept="audio/*,video/*">
+</div>
+<label for="language">Language</label>
+<select id="language">
+<option>English</option>
+<option>Hindi</option>
+<option>Spanish</option>
+<option>French</option>
+</select>
+<button class="full" onclick="startTranscription()">Transcribe</button>
+<p class="note" id="status">The transcription service is not connected yet. This is the first website interface.</p>
+<label for="result">Your transcript</label>
+<textarea id="result" placeholder="Your transcript will appear here when transcription is connected."></textarea>
+<button onclick="copyText()">Copy transcript</button>
+</main>
+<footer>© 2026 ReelScribe · Simple speech-to-text tools</footer>
+<script>
+function startTranscription(){
+const file=document.getElementById('file').files[0];
+const url=document.getElementById('videoUrl').value.trim();
+const status=document.getElementById('status');
+if(!file&&!url){status.textContent='Please choose a file or enter a video link.';return;}
+status.textContent='Your file or link is selected. The transcription engine still needs to be connected before this website can produce a transcript.';
+}
+function copyText(){
+const text=document.getElementById('result');
+if(!text.value){document.getElementById('status').textContent='There is no transcript to copy yet.';return;}
+text.select();
+if(navigator.clipboard){navigator.clipboard.writeText(text.value).then(()=>document.getElementById('status').textContent='Transcript copied!');}
+else{document.execCommand('copy');document.getElementById('status').textContent='Transcript copied!';}
+}
+</script>
+</body>
+</html>
